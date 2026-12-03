@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ecdf">
+  <meta name="description" content="CHAINWORD — two words, one missing link. Find the word that pairs with both and keep the chain going.">
+  <meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23f2ecdf'/%3E%3Cg%20fill='none'%20stroke='%23f1542a'%20stroke-width='2'%3E%3Crect%20x='3'%20y='12'%20width='14'%20height='8'%20rx='4'%20transform='rotate(-27%203%2012)'/%3E%3Crect%20x='15'%20y='12'%20width='14'%20height='8'%20rx='4'%20transform='rotate(-27%2015%2012)'/%3E%3C/g%3E%3C/svg%3E">
+<title>CHAINWORD — Two words. One missing link.</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="site">
+    <header class="site-header">
+      <button class="brand" id="brandBtn" type="button" aria-label="CHAINWORD home">
+        <svg class="brand-mark" width="34" height="26" viewBox="0 0 34 26" fill="none" aria-hidden="true">
+          <rect x="1.5" y="8.5" width="17" height="9" rx="4.5" transform="rotate(-27 1.5 8.5)" stroke="currentColor" stroke-width="1.7"/>
+          <rect x="15.5" y="8.5" width="17" height="9" rx="4.5" transform="rotate(-27 15.5 8.5)" stroke="currentColor" stroke-width="1.7"/>
+        </svg>
+        <span class="brand-word">CHAINWORD</span>
+      </button>
+
+      <div class="header-right">
+        <span class="header-note" id="headerNote">A WORD CHAIN GAME</span>
+        <button class="icon-button sound-button" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="true">
+          <svg class="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-sound-off" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="m16 9 5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="help-button" id="helpBtn" type="button" aria-label="How to play">
+          <span class="help-label">How to play</span>
+          <span class="help-icon" aria-hidden="true">?</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app">
+
+      <!-- ───────────────────────── HOME ───────────────────────── -->
+      <section class="screen screen-home is-active" id="screenHome" aria-labelledby="homeTitle">
+        <div class="home-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Six links. No clock.</p>
+            <h1 id="homeTitle">Two words.<br>One missing <span class="circled-word">link.<svg class="circle-scribble" viewBox="0 0 300 118" preserveAspectRatio="none" aria-hidden="true"><path d="M22 61C31 20 217 6 277 35c39 19 9 68-82 76C103 119 13 101 29 62" pathLength="1"/></svg></span></h1>
+            <p class="hero-lede">Find the word that pairs with both. One good link leads to the next — until the whole chain holds together.</p>
+
+            <div class="home-actions">
+              <button class="button button-primary" id="playBtn" type="button">
+                Start a chain
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="text-button home-help" id="homeHelpBtn" type="button">How it works</button>
+            </div>
+
+            <div class="home-meta">
+              <span>6 links</span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span>About 2 minutes</span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span id="bestMeta">No score yet</span>
+            </div>
+          </div>
+
+          <aside class="specimen-wrap" aria-label="Example puzzle">
+            <span class="float-word float-word-a" aria-hidden="true">MOONLIGHT</span>
+            <span class="float-word float-word-b" aria-hidden="true">SIDESHOW</span>
+            <div class="specimen">
+              <div class="tape" aria-hidden="true"></div>
+              <div class="specimen-head">
+                <span>SPECIMEN NO. 001</span>
+                <span>THE MOVE</span>
+              </div>
+
+              <div class="specimen-body">
+                <div class="specimen-kicker">FIND THE MISSING LINK</div>
+                <div class="specimen-pair" aria-label="CAMP, blank, WORK">
+                  <span>CAMP</span>
+                  <span class="specimen-answer">FIRE</span>
+                  <span>WORK</span>
+                </div>
+                <div class="specimen-phrases">
+                  <span>camp + fire</span>
+                  <span class="phrase-plus" aria-hidden="true">/</span>
+                  <span>fire + work</span>
+                </div>
+
+                <div class="specimen-rule" aria-hidden="true"></div>
+
+                <div class="specimen-chain" aria-label="Example chain: camp, fire, work, shop, lift, off">
+                  <span class="mini-word is-link">FIRE</span>
+                  <span class="mini-connector" aria-hidden="true"></span>
+                  <span class="mini-word">WORK</span>
+                  <span class="mini-connector" aria-hidden="true"></span>
+                  <span class="mini-word is-link">SHOP</span>
+                  <span class="mini-connector" aria-hidden="true"></span>
+                  <span class="mini-word">LIFT</span>
+                  <span class="mini-connector" aria-hidden="true"></span>
+                  <span class="mini-word is-link">OFF</span>
+                </div>
+                <p class="specimen-caption">one word. two phrases. <span>the chain keeps going.</span></p>
+              </div>
+
+              <div class="linked-stamp" aria-hidden="true">
+                <span>LINKED</span>
+                <svg viewBox="0 0 84 84" fill="none"><circle cx="42" cy="42" r="39" stroke="currentColor" stroke-width="1.4"/><circle cx="42" cy="42" r="34" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/></svg>
+              </div>
+            </div>
+            <p class="specimen-note" aria-hidden="true">psst — the link can go on either side.</p>
+          </aside>
+        </div>
+
+        <div class="home-bottom">
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+              <span>CAMP</span><i></i><span>FIRE</span><i></i><span>WORK</span><i></i><span>SHOP</span><i></i><span>LIFT</span><i></i><span>OFF</span><i></i><span>SIDE</span><i></i><span>SHOW</span><i></i><span>DOWN</span><i></i><span>FALL</span><i></i><span>BACK</span><i></i><span>PACK</span><i></i><span>AGE</span><i></i>
+              <span>CAMP</span><i></i><span>FIRE</span><i></i><span>WORK</span><i></i><span>SHOP</span><i></i><span>LIFT</span><i></i><span>OFF</span><i></i><span>SIDE</span><i></i><span>SHOW</span><i></i><span>DOWN</span><i></i><span>FALL</span><i></i><span>BACK</span><i></i><span>PACK</span><i></i><span>AGE</span><i></i>
+            </div>
+          </div>
+          <div class="home-footer">
+            <span>MADE FOR WORD LOVERS</span>
+            <span>THE CHAIN IS THE POINT</span>
+            <span>EST. 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── GAME ───────────────────────── -->
+      <section class="screen screen-game" id="screenGame" aria-labelledby="gameTitle" hidden>
+        <h2 class="sr-only" id="gameTitle">Complete the word chain</h2>
+
+        <div class="game-status">
+          <div class="status-left">
+            <span class="status-kicker" id="roundLabel">LINK 01 / 06</span>
+            <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+          </div>
+          <div class="status-right">
+            <div class="multiplier" id="multiplierChip"><span class="multiplier-label">MULTIPLIER</span><strong id="multiplierValue">×1</strong></div>
+            <div class="score" aria-label="Score">
+              <span class="score-label">SCORE</span>
+              <span class="score-value" id="scoreValue">0000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="puzzle-card" id="puzzleCard">
+          <div class="card-topline">
+            <span class="micro">COMPLETE THE CHAIN</span>
+            <span class="micro card-index" id="cardIndex">LINK 01</span>
+          </div>
+
+          <form class="puzzle-form" id="guessForm" novalidate autocomplete="off">
+            <div class="pair" id="pair">
+              <span class="endpoint" id="leftWord">CAMP</span>
+              <div class="bridge-wrap" id="bridgeWrap">
+                <label class="sr-only" for="guessInput">Your missing link</label>
+                <input class="bridge-input" id="guessInput" name="link" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="18" placeholder="?" aria-describedby="instruction">
+                <span class="input-corner input-corner-tl" aria-hidden="true"></span>
+                <span class="input-corner input-corner-br" aria-hidden="true"></span>
+              </div>
+              <span class="endpoint" id="rightWord">WORK</span>
+            </div>
+
+            <p class="instruction" id="instruction">One word that pairs with both.</p>
+
+            <div class="hint-line" id="hintLine" aria-live="polite"></div>
+
+            <div class="phrases" id="phrases" aria-live="polite" hidden>
+              <span class="phrase-chip"><span id="leftPhrase"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 6.2 2.4 2.4L10 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="phrase-chip"><span id="rightPhrase"></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m2 6.2 2.4 2.4L10 2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+
+            <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+            <div class="puzzle-actions" id="playActions">
+              <button class="button button-primary" id="submitBtn" type="submit">
+                Link it <span class="keycap" aria-hidden="true">↵</span>
+              </button>
+              <button class="button button-hint" id="hintBtn" type="button">Hint <span class="hint-price">−50</span></button>
+            </div>
+
+            <div class="puzzle-actions" id="nextActions" hidden>
+              <button class="button button-primary" id="nextBtn" type="button">
+                <span id="nextLabel">Next link</span> <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="reveal-wrap" id="revealWrap">
+              <button class="link-button" id="revealBtn" type="button">Show me the answer</button>
+            </div>
+          </form>
+
+          <div class="card-note">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="4" cy="7" r="2.6" stroke="currentColor"/><circle cx="10" cy="7" r="2.6" stroke="currentColor"/></svg>
+            <span>THE LINK WORKS BOTH WAYS: LEFT + LINK, LINK + RIGHT.</span>
+          </div>
+
+          <div class="linked-stamp stamp-card" id="inGameStamp" aria-hidden="true">
+            <span>LINKED</span>
+            <svg viewBox="0 0 84 84" fill="none"><circle cx="42" cy="42" r="39" stroke="currentColor" stroke-width="1.4"/><circle cx="42" cy="42" r="34" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 3"/></svg>
+          </div>
+        </div>
+
+        <div class="game-foot">
+          <button class="link-button game-quit" id="quitBtn" type="button">Leave chain</button>
+          <p class="keyboard-note"><span class="keycap keycap-dark">↵</span> to link &nbsp;·&nbsp; <span class="keycap keycap-dark">esc</span> for help</p>
+          <span class="micro game-brand-note">CHAINWORD</span>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── RESULT ───────────────────────── -->
+      <section class="screen screen-result" id="screenResult" aria-labelledby="resultTitle" hidden>
+        <div class="result-top">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Chain complete</p>
+          <h2 class="result-title" id="resultTitle">That chain held.</h2>
+          <p class="result-subtitle" id="resultSubtitle">Six links, all in a row.</p>
+        </div>
+
+        <div class="score-panel">
+          <span class="score-panel-label">FINAL SCORE</span>
+          <div class="final-score"><span id="finalScore">0</span><span class="score-points">pts</span></div>
+          <div class="result-badge" id="resultBadge">CHAIN COMPLETE</div>
+          <div class="result-stats">
+            <span><strong id="cleanStat">0</strong> clean links</span>
+            <span><strong id="hintStat">0</strong> assists</span>
+            <span><strong id="bestStat">0</strong> personal best</span>
+          </div>
+        </div>
+
+        <div class="chain-reveal">
+          <div class="chain-reveal-head">
+            <span class="micro">YOUR CHAIN</span>
+            <span class="micro" id="chainCount">13 WORDS</span>
+          </div>
+          <div class="final-chain" id="finalChain"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="button button-primary" id="againBtn" type="button">Play another chain <span class="button-arrow" aria-hidden="true">→</span></button>
+          <button class="button button-quiet" id="copyBtn" type="button">Copy result</button>
+        </div>
+        <button class="link-button result-home" id="homeBtn" type="button">Back to the cover</button>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog class="rules-dialog" id="rulesDialog" aria-labelledby="rulesTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <span class="micro">THE RULES</span>
+        <button class="dialog-close" id="closeRulesBtn" type="button" aria-label="Close rules">×</button>
+      </div>
+      <h2 id="rulesTitle">Build the chain,<br><em>one link at a time.</em></h2>
+      <p class="dialog-lede">Each answer is the missing word between two others. It has to make a familiar two-word phrase with the word on its left <em>and</em> the word on its right.</p>
+
+      <div class="rules-example" aria-label="Example puzzle">
+        <div class="rules-pair">
+          <span>PLAY</span>
+          <span class="rules-answer">BACK</span>
+          <span>GROUND</span>
+        </div>
+        <div class="rules-phrases"><span>play + back</span><span>back + ground</span></div>
+      </div>
+
+      <div class="rules-grid">
+        <div>
+          <span class="rules-number">01</span>
+          <h3>One word only</h3>
+          <p>Compounds and everyday two-word phrases both count. The link can sit on either side of each word.</p>
+        </div>
+        <div>
+          <span class="rules-number">02</span>
+          <h3>Keep the chain clean</h3>
+          <p>A clean link scores 100 × your multiplier, then raises it. A hint scores 50 and resets the multiplier. A wrong guess also resets it.</p>
+        </div>
+        <div>
+          <span class="rules-number">03</span>
+          <h3>Six links total</h3>
+          <p>A perfect chain is worth 2,100 points. There's no timer, so take your time — the words aren't going anywhere.</p>
+        </div>
+      </div>
+
+      <button class="button button-primary dialog-play" id="dialogPlayBtn" type="button">Start linking <span class="button-arrow" aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="quitDialog" aria-labelledby="quitTitle">
+    <div class="confirm-inner">
+      <span class="micro">LEAVE THE CHAIN?</span>
+      <h2 id="quitTitle">This one won't keep.</h2>
+      <p>Your current chain and score will be lost.</p>
+      <div class="confirm-actions">
+        <button class="button button-quiet" id="keepPlayingBtn" type="button">Keep playing</button>
+        <button class="button button-primary" id="leaveChainBtn" type="button">Leave chain</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
